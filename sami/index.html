@@ -1,11 +1,269 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>Photo Card</title>
+
+ <style>
+ * {
+ box-sizing: border-box;
+ }
+
+ body {
+ margin: 0;
+ min-height: 100vh;
+ display: flex;
+ justify-content: center;
+ align-items: center;
+ background: #f1f1f3;
+ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+ Roboto, Helvetica, Arial, sans-serif;
+ }
+
+  /* Main card */
+  .card {
+   width: 400px;
+   height: 445px;
+   background: #fff;
+   border-radius: 31px;
+   padding: 11px;
+   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.03);
+   overflow: hidden;
+  }
+
+  /* Image section */
+  .photo {
+   position: relative;
+   width: 100%;
+   height: 337px;
+   border-radius: 25px 25px 13px 13px;
+   overflow: hidden;
+   background: #8dd3e8;
+  }
+
+  .photo img {
+   width: 100%;
+   height: 100%;
+   display: block;
+   object-fit: cover;
+
+   /* Adjust these if your source image differs */
+   object-position: center center;
+  }
+
+  /* Top-left information */
+  .top-info {
+   position: absolute;
+   top: 19px;
+   left: 14px;
+   display: flex;
+   align-items: center;
+   gap: 11px;
+   color: white;
+  }
+
+  .back-button {
+   width: 40px;
+   height: 40px;
+   border-radius: 50%;
+   background: rgba(235, 245, 247, 0.82);
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   color: #3d4c50;
+   font-size: 25px;
+   font-weight: 300;
+   line-height: 1;
+  }
+
+  .date {
+   display: flex;
+   flex-direction: column;
+   gap: 1px;
+   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  }
+
+  .date .day {
+   font-size: 14px;
+   font-weight: 600;
+   letter-spacing: 0.2px;
+  }
+
+  .date .time {
+   font-size: 10px;
+   font-weight: 400;
+   opacity: 0.8;
+  }
+
+  /* Bottom toolbar */
+  .toolbar {
+   height: 86px;
+   display: grid;
+   grid-template-columns: repeat(5, 1fr);
+   align-items: center;
+   padding: 3px 15px 0;
+  }
+
+  .action {
+   height: 72px;
+   display: flex;
+   flex-direction: column;
+   justify-content: center;
+   align-items: center;
+   gap: 7px;
+   color: #383838;
+   cursor: pointer;
+   user-select: none;
+  }
+
+  .action-icon {
+   width: 26px;
+   height: 26px;
+   display: flex;
+   justify-content: center;
+   align-items: center;
+  }
+
+  .action svg {
+   width: 25px;
+   height: 25px;
+   stroke: #383838;
+   stroke-width: 1.7;
+   fill: none;
+   stroke-linecap: round;
+   stroke-linejoin: round;
+  }
+
+  .action span {
+   font-size: 11px;
+   font-weight: 500;
+   color: #444;
+  }
+
+  /* More menu icon */
+  .more-dots {
+   display: flex;
+   flex-direction: column;
+   gap: 4px;
+   align-items: center;
+  }
+
+ .more-dots i {
+ display: block;
+   width: 3px;
+   height: 3px;
+   border-radius: 50%;
+   background: #333;
+  }
+
+  /* Small interaction */
+  .action:hover {
+   transform: translateY(-1px);
+  }
+
+  @media (max-width: 450px) {
+   .card {
+    width: calc(100vw - 30px);
+    height: auto;
+   }
+
+   .photo {
+    height: min(337px, 75vw);
+   }
+
+   .toolbar {
+    padding-left: 5px;
+    padding-right: 5px;
+   }
+  }
+ </style>
 </head>
+
 <body>
-    
+
+ <div class="card">
+
+ <!-- Photo -->
+ <div class="photo">
+
+<img src="https://i.pinimg.com/1200x/48/76/0c/48760cd770ca17b67754db7f37432aa9.jpg" alt="Orange bicycle">
+
+ <!-- Top information -->
+   <div class="top-info">
+    <div class="back-button">
+ ←
+ </div>
+
+ <div class="date">
+ <div class="day">Yesterday</div>
+ <div class="time">18:22</div>
+ </div>
+ </div>
+
+</div>
+<!-- Bottom actions -->
+    <div class="toolbar">
+    <!-- Send -->
+      <div class="action">
+        <div class="action-icon">
+          <svg viewBox="0 0 32 32">
+            <path d="M4 5.5l23 10.5L4 26l4-10z"/>
+            <path d="M8 16.5h19"/>
+          </svg>
+        </div>
+        <span>Send</span>
+      </div>
+
+      <!-- Favorite -->
+      <div class="action">
+        <div class="action-icon">
+          <svg viewBox="0 0 32 32">
+            <path d="M16 27s-11-6.6-11-15.1C5 7.5 7.7 5 11.3 5c2.1 0 3.8 1.1 4.7 2.8C16.9 6.1 18.6 5 20.7 5 24.3 5 27 7.5 27 11.9 27 20.4 16 27 16 27z"/>
+          </svg>
+        </div>
+        <span>Favorite</span>
+      </div>
+
+      <!-- Edit -->
+      <div class="action">
+        <div class="action-icon">
+          <svg viewBox="0 0 32 32">
+            <path d="M6 25l4.7-1.1L24.8 9.8a2.8 2.8 0 0 0-4-4L6.7 20.9 6 25z"/>
+            <path d="M18.8 7.8l5.4 5.4"/>
+            <path d="M5 27h22"/>
+          </svg>
+        </div>
+        <span>Edit</span>
+      </div>
+
+      <!-- Delete -->
+      <div class="action">
+        <div class="action-icon">
+          <svg viewBox="0 0 32 32">
+            <path d="M7 9h18"/>
+            <path d="M12 9V6h8v3"/>
+            <path d="M10 9l1 18h10l1-18"/>
+            <path d="M14 13v10"/>
+            <path d="M18 13v10"/>
+          </svg>
+        </div>
+        <span>Delete</span>
+      </div>
+
+      <!-- More -->
+      <div class="action">
+        <div class="action-icon more-dots">
+          <i></i>
+          <i></i>
+          <i></i>
+        </div>
+        <span>More</span>
+      </div>
+
+    </div>
+
+  </div>
+
 </body>
 </html>
